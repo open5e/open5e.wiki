@@ -1,6 +1,3 @@
-Style Guide
------------
-
 * Use em-dashes (``---``, which render as "—") to fill spaces left intentionally empty::
 
     Giant Spider
