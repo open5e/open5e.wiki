@@ -40,6 +40,10 @@ text: str
 summary?: str
 ```
 
+### Q's
+- Damage and type should probably be included? That seems like a highly useful thing to use in estimating efficacy and searching for spells that have a certain effect. ("eg. I need a spell that does fire damage" or "spells that do more than 20 average damage in one hit")
+- Save and type would make sense to me to include. Could maybe just have a single property of "type" that takes an array of strings. 
+
 ### Notes
 - Things not indicated: maybe markup text with roles?
     - damage
@@ -108,6 +112,10 @@ legendary_actions:
        text: str
        cost: int #how many actions. 1 should not display
 ```
+
+### Q's
+- Should spellcasting include a property for the source (innate, 4th level Wizard, etc.), casting attribute, and Spell save DC?
+- I think "type" on HP would be easier to parse if it was "dice" or "die"?
 
 ### Notes
 - should all api outputs have a links section? e.g.
