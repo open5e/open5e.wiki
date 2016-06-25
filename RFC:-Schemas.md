@@ -1,0 +1,126 @@
+Below are WIP JSON schemas for spells and monsters (in YAML format because I'm lazy)
+## Spell
+```yaml
+level: int
+school: school
+ritual: bool
+components:
+	verbal: bool
+	somatic: bool
+	material:
+		required: bool
+		value: ({num:int, unit:str} | null)
+		description: str
+range:
+	type: (self | touch | num | unlimited)
+	(if type: num) {num:int, unit:str}
+	shape: (null |
+		range: {num:int, unit:str}
+		shape: shapestr
+	) #(valid when type in (self, num, unlimited))
+casting_time:
+	num: int
+	unit: str
+	ordinality: int #sorting val.  #name?
+	(if unit: reaction)
+	condition: str #e.g. when an ally within x feet is hit by an attack...
+	(endif)
+higher_levels:
+	text: str
+	levels [int]
+duration:
+	type: (num | special | concentration)
+	(if num | concentration)
+	#for concentration, means up to
+	num: int
+	unit: str
+	ordinality: int #(see above)
+	(endif)
+text: str
+summary?: str
+```
+
+### Notes
+- Things not indicated: maybe markup text with roles?
+    - damage
+    - save (inc. repeat interval)
+    - what changes at higher levels
+    - shape of AoO at range (e.g. fireball) or restrictions (e.g. chain lightning)
+
+## Monster
+```yaml
+size: size
+type: type
+alignment:
+     #multiple alignments might be possible
+     morality: {good:bool, neutral:bool, evil:bool}
+     order: {lawful:bool, neutral:bool, chaotic:bool}
+     text: str #e.g. “any evil”
+ac:
+     num: int
+     sources: [str] #e.g. natural armor, shield
+hp:
+     num: int
+     dice:
+          num: int
+          type: int
+          mod: int
+          #e.g. 5d8 + 6 is num:5, type:8, mod:6
+speed: int #always ft
+abilities:
+     str: {val:int, mod:int}
+     dex: ...
+     ...
+saves:
+     str: {proficient:bool, mod:int}
+     dex: ...
+     ...
+skills:
+     - {name:str, mod:int}
+     ...
+damage_resistances: [str]
+damage_immunities: [str]
+condition_immunities: [str] #or links?
+senses:
+     #all optional except passive perception
+     passive_perception: int
+     truesight: int
+     ...
+languages: ??? could be [str] or something like "Common plus up to five other languages"
+challenge:
+     num: int
+     xp: int
+traits:
+     - name: str
+       limit: ({num:int, period:str} | null)
+       text: str
+     ...
+spellcasting:
+     cantrip: [str] #or link?
+     1: {num:int, spells: [str]}
+     2: ...
+     ...
+     9: ...
+actions:
+     - {name:str, text:str}
+legendary_actions:
+     - name: str
+       text: str
+       cost: int #how many actions. 1 should not display
+```
+
+### Notes
+- should all api outputs have a links section? e.g.
+
+    ```
+    ref: url
+    rel: str #title of target page, e.g. “Charmed"
+    text: str #text in this page, e.g. “charmed"
+    location: path #e.g. "actions[0].text"
+    firstchar: int
+    lastchar: int
+    ```
+
+- not indicated:
+    - attack types, damage, reach, etc. Need types? Multiattack is challenging
+    - traits that are actions vs traits that are passive vs other traits
