@@ -42,7 +42,12 @@ summary?: str
 
 ### Q's
 - Damage and type should probably be included? That seems like a highly useful thing to use in estimating efficacy and searching for spells that have a certain effect. ("eg. I need a spell that does fire damage" or "spells that do more than 20 average damage in one hit")
-- Save and type would make sense to me to include. Could maybe just have a single property of "type" that takes an array of strings. 
+    - max: That's tricky because the damage is in the spell body, might be modified by the text in the body, and might be modified by `higher_levels`. Here are a few possible options:
+        - add an extra "damage" field to the input, the writer decides what goes in there
+        - have a more complex damage schema that includes different damage options
+        - use a custom docutils role to mark up rolls, then search through the body for "damage rolls"
+- Save and type would make sense to me to include. Could maybe just have a single property of "type" that takes an array of strings.
+    - max: Yeah, I was thinking that too. Again, it could be a separate input field or we could use a custom role to mark up a save DC and search the body for it.
 
 ### Notes
 - Things not indicated: maybe markup text with roles?
@@ -115,7 +120,9 @@ legendary_actions:
 
 ### Q's
 - Should spellcasting include a property for the source (innate, 4th level Wizard, etc.), casting attribute, and Spell save DC?
+    - max: 👍 definitely
 - I think "type" on HP would be easier to parse if it was "dice" or "die"?
+    - max: how about "roll"? I feel like "type" is a little too generic
 
 ### Notes
 - should all api outputs have a links section? e.g.
