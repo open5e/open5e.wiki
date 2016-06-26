@@ -1,3 +1,12 @@
+## Referenced schemas
+```yaml
+roll:
+    num: int
+    die: int
+    mod: int
+    #e.g. 5d8 + 6 is num:5, die:8, mod:6
+```
+
 Below are WIP JSON schemas for spells and monsters (in YAML format because I'm lazy)
 ## Spell
 ```yaml
@@ -5,44 +14,44 @@ level: int
 school: school
 ritual: bool
 components:
-	verbal: bool
-	somatic: bool
-	material:
-		required: bool
-		value: ({num:int, unit:str} | null)
-		description: str
+    verbal: bool
+    somatic: bool
+    material:
+        required: bool
+        value: ({num:int, unit:str} | null)
+        description: str
 range:
-	type: (self | touch | num | unlimited)
-	(if type: num) {num:int, unit:str}
-	shape: (null |
-		range: {num:int, unit:str}
-		shape: shapestr
-	) #(valid when type in (self, num, unlimited))
+    type: (self | touch | num | unlimited)
+    (if type: num) {num:int, unit:str}
+    shape: (null |
+        range: {num:int, unit:str}
+        shape: shapestr
+    ) #(valid when type in (self, num, unlimited))
 casting_time:
-	num: int
-	unit: str
-	ordinality: int #sorting val.  #name?
-	(if unit: reaction)
-	condition: str #e.g. when an ally within x feet is hit by an attack...
-	(endif)
+    num: int
+    unit: str
+    ordinality: int #sorting val.  #name?
+    (if unit: reaction)
+    condition: str #e.g. when an ally within x feet is hit by an attack...
+    (endif)
 higher_levels:
-	text: str
-	levels [int]
-        damage: {avg: int, roll: str}
+    text: str
+    levels [int]
+    damage: {avg: int, roll: roll}
 duration:
-	type: (num | special | concentration)
-	(if num | concentration)
-	#for concentration, means up to
-	num: int
-	unit: str
-	ordinality: int #(see above)
-	(endif)
+    type: (num | special | concentration)
+    (if num | concentration)
+    #for concentration, means up to
+    num: int
+    unit: str
+    ordinality: int #(see above)
+    (endif)
 text: str
 summary?: str
 damage:
-        base: {avg: int, roll: str}
-        recurring: {avg: int, roll: str}
-        special: [{avg: int, roll: str, description: str}, ...]
+    base: {avg: int, roll: roll}
+    recurring: {avg: int, roll: roll}
+    special: [{avg: int, roll: roll, description: str}, ...]
 ```
 
 ### Q's
@@ -67,72 +76,68 @@ damage:
 size: size
 type: type
 alignment:
-     #multiple alignments might be possible
-     morality: {good:bool, neutral:bool, evil:bool}
-     order: {lawful:bool, neutral:bool, chaotic:bool}
-     text: str #e.g. “any evil”
+    #multiple alignments might be possible
+    morality: {good:bool, neutral:bool, evil:bool}
+    order: {lawful:bool, neutral:bool, chaotic:bool}
+    text: str #e.g. “any evil”
 ac:
-     num: int
-     source: [str] #e.g. natural armor, shield
+    num: int
+    source: [str] #e.g. natural armor, shield
 hp:
-     num: int
-     roll:
-          num: int
-          die: int
-          mod: int
-          #e.g. 5d8 + 6 is num:5, die:8, mod:6
+    num: int
+    roll: roll
 speed: 
-      base: int
-      # only base should be expected. All others are optional, always in feet.
-      fly: int
-      ...
+    base: int
+    # only base should be expected. All others are optional, always in feet.
+    fly: int
+     ...
 abilities:
-     str: {val:int, mod:int}
-     dex: ...
-     ...
+    str: {val:int, mod:int}
+    dex: ...
+    ...
 saves:
-     str: {proficient:bool, mod:int}
-     dex: ...
-     ...
+    str: {proficient:bool, mod:int}
+    dex: ...
+    ...
 skills:
-     - {name:str, mod:int}
-     ...
+    - {name:str, mod:int}
+    ...
 damage_resistances: [str]
 damage_immunities: [str]
 condition_immunities: [str] #or links?
 senses:
-     #all optional except passive perception
-     passive_perception: int
-     truesight: int
-     ...
+    #all optional except passive perception
+    passive_perception: int
+    truesight: int
+    ...
 languages: ??? could be [str] or something like "Common plus up to five other languages"
 challenge:
-     num: int
-     xp: int
+    num: int
+    xp: int
 traits:
-     - name: str
-       limit: ({num:int, period:str} | null)
-       text: str
-     ...
+    - name: str
+      limit: ({num:int, period:str} | null)
+      text: str
+    ...
 spellcasting:
-     cantrip: [str] #or link?
-     1: {num:int, spells: [str]}
-     2: ...
-     ...
-     9: ...
+    cantrip: [str] #or link?
+    1: {num:int, spells: [str]}
+    2: ...
+    ...
+    9: ...
 multiattack:
-     - actions: [str, str, ...]
-     # These actions should correspond to `names` from `actions`     
-       summary: str
+    - actions: [str, str, ...]
+    # These actions should correspond to `names` from `actions`     
+      summary: str
 actions:
-     - {name:str, text:str}
+    - {name:str, text:str}
 legendary_actions:
-     - name: str
-       text: str
-       cost: int #how many actions. 1 should not display
+    - name: str
+      text: str
+      cost: int #how many actions. 1 should not display
 lair_actions
-     - name: str
-       text: str
+    - name: str
+      text: str
 ```
 
 ### Q's
