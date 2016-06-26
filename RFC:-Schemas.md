@@ -5,6 +5,7 @@ roll:
     die: int
     mod: int
     #e.g. 5d8 + 6 is num:5, die:8, mod:6
+ability: "(str | dex | con | int | wis | cha)"
 ```
 
 Below are WIP JSON schemas for spells and monsters (in YAML format because I'm lazy)
@@ -53,6 +54,7 @@ damage:
     base: {avg: int, roll: roll}
     recurring: {avg: int, roll: roll}
     special: [{avg: int, roll: roll, description: (str | null)}, ...]
+save: {ability: ability, description: str}
 ```
 
 ### Q's
@@ -121,11 +123,17 @@ traits:
       text: str
     ...
 spellcasting:
-    cantrip: [str] #or link?
-    1: {num:int, spells: [str]}
-    2: ...
-    ...
-    9: ...
+    source: "(innate | class | ???)"
+    (if source: "class")
+    class: str
+    level: int
+    (endif)
+    spells:
+        cantrip: [str] #or link?
+        1: {slots:int, spells: [str]}
+        2: ...
+        ...
+        9: ...
 multiattack:
     - actions: [str, str, ...]
     # These actions should correspond to `names` from `actions`     
@@ -136,7 +144,7 @@ legendary_actions:
     - name: str
       text: str
       cost: int #how many actions. 1 should not display
-lair_actions
+lair_actions:
     - name: str
       text: str
 ```
@@ -148,9 +156,9 @@ lair_actions
     - max: how about "roll"? I feel like "type" is a little too generic
           - maybe "roll" for the whole property, and "die" for the size of dice to roll? I tweaked the schema with what I was thinking.
 - Added an expanded "speed" property. Would be cool if it included fly, swim, etc as properties of speed so you could search for creatures with a specific movement type in typical use-cases.
+  - 👍 is there a set number of different types of movement? If so, I think it'd be better to always have all the keys there and if the monster doesn't have that movement type, set it to `null`. So far, the presence of optional keys is indicated by other non-optional keys in every other place, and I'd like to keep it that way to make it easier to write API clients.
 
-
-### Notes
+## Notes
 - should all api outputs have a links section? e.g.
 
     ```
