@@ -22,7 +22,7 @@
 
 ### Disadvantages:
 - can't nest options, so forces us to flatten interface and parse some things out
-- potentially more difficult to get semantic markup (have to parse option text
+- potentially more difficult to get semantic markup (have to parse option text, e.g. 15 foot cone into `{num: 15, unit: feet, shape: cone}`)
 - how to handle "at higher levels"? That section could potentially contain markup, and I don't think options can contain markup (verify) and I think they can only be 1 line (also verify)
 
 ## Using a serialization syntax (JSON/YAML/whatever)
