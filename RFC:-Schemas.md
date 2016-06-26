@@ -158,7 +158,7 @@ lair_actions:
 - Added an expanded "speed" property. Would be cool if it included fly, swim, etc as properties of speed so you could search for creatures with a specific movement type in typical use-cases.
   - 👍 is there a set number of different types of movement? If so, I think it'd be better to always have all the keys there and if the monster doesn't have that movement type, set it to `null`. So far, the presence of optional keys is indicated by other non-optional keys in every other place, and I'd like to keep it that way to make it easier to write API clients.
 
-## Notes
+### Notes
 - should all api outputs have a links section? e.g.
 
     ```
