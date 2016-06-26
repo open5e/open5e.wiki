@@ -96,6 +96,7 @@ There are many different ways one might design the directive interface. This pag
 ```
 ### Advantages:
 - more closely matches HTML output
+- uses existing directive parser, so less fiddly
 - easier to deal with "messy" unstructured format (you just query the resulting nodetree like you would with HTML selectors)
 
 ### Disadvantages
@@ -107,3 +108,4 @@ There are many different ways one might design the directive interface. This pag
 ### Disadvantages:
 - have to write parser
 - no syntax highlighting
+- design space is large
