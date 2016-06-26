@@ -36,8 +36,9 @@ casting_time:
     (endif)
 higher_levels:
     text: str
-    levels [int]
-    damage: {avg: int, roll: roll}
+    levels:
+        int: { damage: {avg: int, roll: roll}, description: (str | null) }
+        #e.g. 3: {describes at 3rd lvl}
 duration:
     type: (num | special | concentration)
     (if num | concentration)
@@ -51,7 +52,7 @@ summary?: str
 damage:
     base: {avg: int, roll: roll}
     recurring: {avg: int, roll: roll}
-    special: [{avg: int, roll: roll, description: str}, ...]
+    special: [{avg: int, roll: roll, description: (str | null)}, ...]
 ```
 
 ### Q's
