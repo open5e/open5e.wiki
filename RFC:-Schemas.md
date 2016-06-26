@@ -28,6 +28,7 @@ casting_time:
 higher_levels:
 	text: str
 	levels [int]
+        damage: {avg: int, roll: str}
 duration:
 	type: (num | special | concentration)
 	(if num | concentration)
@@ -38,6 +39,10 @@ duration:
 	(endif)
 text: str
 summary?: str
+damage:
+        base: {avg: int, roll: str}
+        recurring: {avg: int, roll: str}
+        special: [{avg: int, roll: str, description: str}, ...]
 ```
 
 ### Q's
@@ -46,6 +51,7 @@ summary?: str
         - add an extra "damage" field to the input, the writer decides what goes in there
         - have a more complex damage schema that includes different damage options
         - use a custom docutils role to mark up rolls, then search through the body for "damage rolls"
+    - ean: I took a quick pass at one that covers the vast majority of cases I've been able to find. Most spells include at most a base damage, an ongoing damage, and a different damage for a special case. If we made the latter infinite we could make it easy to expand no matter how many exceptions a spell includes. At higher levels could use the same structure as base damage but in that section. Mocked it up in the schema. Thoughts? 
 - Save and type would make sense to me to include. Could maybe just have a single property of "type" that takes an array of strings.
     - max: Yeah, I was thinking that too. Again, it could be a separate input field or we could use a custom role to mark up a save DC and search the body for it.
 
@@ -67,15 +73,19 @@ alignment:
      text: str #e.g. “any evil”
 ac:
      num: int
-     sources: [str] #e.g. natural armor, shield
+     source: [str] #e.g. natural armor, shield
 hp:
      num: int
-     dice:
+     roll:
           num: int
-          type: int
+          die: int
           mod: int
-          #e.g. 5d8 + 6 is num:5, type:8, mod:6
-speed: int #always ft
+          #e.g. 5d8 + 6 is num:5, die:8, mod:6
+speed: 
+      base: int
+      # only base should be expected. All others are optional, always in feet.
+      fly: int
+      ...
 abilities:
      str: {val:int, mod:int}
      dex: ...
@@ -110,12 +120,19 @@ spellcasting:
      2: ...
      ...
      9: ...
+multiattack:
+     - actions: [str, str, ...]
+     # These actions should correspond to `names` from `actions`     
+       summary: str
 actions:
      - {name:str, text:str}
 legendary_actions:
      - name: str
        text: str
        cost: int #how many actions. 1 should not display
+lair_actions
+     - name: str
+       text: str
 ```
 
 ### Q's
@@ -123,6 +140,9 @@ legendary_actions:
     - max: 👍 definitely
 - I think "type" on HP would be easier to parse if it was "dice" or "die"?
     - max: how about "roll"? I feel like "type" is a little too generic
+          - maybe "roll" for the whole property, and "die" for the size of dice to roll? I tweaked the schema with what I was thinking.
+- Added an expanded "speed" property. Would be cool if it included fly, swim, etc as properties of speed so you could search for creatures with a specific movement type in typical use-cases.
+
 
 ### Notes
 - should all api outputs have a links section? e.g.
