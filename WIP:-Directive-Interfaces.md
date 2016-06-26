@@ -30,3 +30,7 @@
 ## Using special roles/directives in the directive body
 
 ## Using a new custom syntax
+
+### Disadvantages:
+- have to write parser
+- no syntax highlighting
