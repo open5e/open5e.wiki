@@ -41,7 +41,7 @@ higher_levels:
         int: { damage: {avg: int, roll: roll}, description: (str | null) }
         #e.g. 3: {describes at 3rd lvl}
 duration:
-    type: (num | special | concentration)
+    type: (num | special | concentration | instantaneous)
     (if num | concentration)
     #for concentration, means up to
     num: int
