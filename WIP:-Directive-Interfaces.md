@@ -52,10 +52,14 @@
             2: { damage: 4d6, description: null }
             ...
 ```
+### Advantages:
+- easy to parse and validate
+- close to API schema
 
 ### Disadvantages:
 - No syntax highlighting
-- syntax in syntax is finicky
+- syntax in syntax is finicky to edit
+- yet another language for new people to learn
 
 ## Using special roles/directives in the directive body
 
