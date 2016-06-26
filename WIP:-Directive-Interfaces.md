@@ -1,3 +1,5 @@
+There are many different ways one might design the directive interface. This page shows the extremes of each option, but the design we settle on will likely be a combination of several.
+
 # Spells
 ## Using options
 ```rst
@@ -62,6 +64,43 @@
 - yet another language for new people to learn
 
 ## Using special roles/directives in the directive body
+```rst
+.. spell:: Burning Hands
+    :level: 1
+    :school: evocation
+
+    .. basic::
+
+        :casting-time:`1 action`
+        
+        .. range::
+            :type: self
+
+            .. shape::
+                :shape: cone
+                :range: 15 ft
+
+        :duration:`instantaneous`
+
+    .. body::
+        
+        As you hold your hands with thumbs touching and fingers spread, a thin sheet of flames shoots forth from your outstretched fingertips. Each creature in a 15 foot Cone must make a Dexterity saving throw. A creature takes 3d6 fire damage on a failed save, or half as much damage on a successful one.
+
+        The fire ignites any flammable objects in the area that aren’t being worn or carried.
+
+    .. higher-levels::
+        :damage: lvl * 1d6
+        .. one could imagine this being a sort of function that returns the damage for a given level
+
+        When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d6 for each slot level above 1st.
+```
+### Advantages:
+- more closely matches HTML output
+- easier to deal with "messy" unstructured format (you just query the resulting nodetree like you would with HTML selectors)
+
+### Disadvantages
+- design space is very large, might take a while to settle on something that works
+- we'll have to un-messify the messy format anyways for API output
 
 ## Using a new custom syntax
 
