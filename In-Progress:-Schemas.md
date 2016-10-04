@@ -1,7 +1,6 @@
 # Current proposals
 
 ##JSON
-[Proposal](https://github.com/eepMoody/open5e/wiki/Schema:-Non-lite-JSON)
 * Could create either a light or heavy (structured) version. 
 * Most demand has been for the light version but it may lack features users don't yet realize they need. 
 * More common and trusted format for APIs. 
@@ -14,6 +13,7 @@
 * Could provide basic strings in a semi-structured format.
 
 ### JSON Structured
+[Proposal](https://github.com/eepMoody/open5e/wiki/Schema:-Non-lite-JSON)
 * Would provide more robust structure allowing more in-depth functionality of end-uses.
 
 ##Microdata/HTML
