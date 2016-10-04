@@ -1,3 +1,5 @@
+Issue: https://github.com/eepMoody/open5e/issues/171
+
 # Current proposals
 
 ##JSON
