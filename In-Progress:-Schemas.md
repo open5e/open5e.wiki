@@ -5,9 +5,10 @@ Issue: https://github.com/eepMoody/open5e/issues/171
 ##JSON
 * Could create either a light or heavy (structured) version. 
 * Most demand has been for the light version but it may lack features users don't yet realize they need. 
-* More common and trusted format for APIs. 
+* More common and trusted format for APIs.
 * Requires more work to get off the ground. 
 * Easier to keep old versions of.
+* More well-defined schema, so clients are more likely to be correct.
 
 ### JSON Lite
 [Proposal](https://github.com/eepMoody/open5e/wiki/Schema:-Lite-JSON)
