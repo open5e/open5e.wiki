@@ -26,3 +26,12 @@ Issue: https://github.com/eepMoody/open5e/issues/171
 
 # User Stories
 
+I want to create a spellbook app that lets me figure out which spells my character can use.
+
+I want to create a spellbook app that lets me pick a spell based on what it can do, eg. damage, certain effects, range, or other keywords in the descriptions.
+
+I want to create a character-builder app that can level up a character and deal with multi-classing.
+
+I want to build an encounter builder that can also include NPCs based on PC classes.
+
+I'm building a Roll20 plugin and I want to be able to import monster stats automatically for SRD monsters.
