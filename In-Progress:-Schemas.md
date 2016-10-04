@@ -1,6 +1,7 @@
 # Current proposals
 
 ##JSON
+[Proposal](https://github.com/eepMoody/open5e/wiki/Schema:-Non-lite-JSON)
 * Could create either a light or heavy (structured) version. 
 * Most demand has been for the light version but it may lack features users don't yet realize they need. 
 * More common and trusted format for APIs. 
@@ -9,6 +10,7 @@
 * Building in Node adds to our toolset and might introduce fragility to the build.
 
 ### JSON Lite
+[Proposal](https://github.com/eepMoody/open5e/wiki/Schema:-Lite-JSON)
 * Could provide basic strings in a semi-structured format.
 
 ### JSON Structured
