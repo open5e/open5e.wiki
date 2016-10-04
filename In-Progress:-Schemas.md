@@ -40,3 +40,5 @@ I want to create a character-builder app that can level up a character and deal 
 I want to build an encounter builder that can also include NPCs based on PC classes.
 
 I'm building a Roll20 plugin and I want to be able to import monster stats automatically for SRD monsters.
+
+I want to build a character sheet generator with support for spellbooks, feats, class, race and background.
