@@ -74,6 +74,25 @@ save: {ability: ability, description: str}
     - what changes at higher levels
     - shape of AoO at range (e.g. fireball) or restrictions (e.g. chain lightning)
 
+## Simplified spell
+
+```yaml
+id: string # lower case hyphenated (aka kebab-case)
+name: string # human readable name
+level: integer # values 0 - 9, 0 signifies cantrip
+school: string # lowercase, enum with possible values "conjuration", "evocation", "necromancy" etc.
+ritual: boolean
+casting time: string # possibly string[] for different casting times?
+duration: string # possibly string[] for different durations?
+range: string # possibly string[] for different ranges?
+components:
+  verbal: boolean
+  somatic: boolean
+  material: false | string
+description: string[] # description split in paragraphs
+at higher levels: string[] | null # paragraphs or null, possibly use empty array instead of null
+```
+
 ## Monster
 ```yaml
 size: size
