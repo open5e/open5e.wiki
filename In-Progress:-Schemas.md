@@ -27,6 +27,7 @@ Issue: https://github.com/eepMoody/open5e/issues/171
 * Data is likely to change more often, requiring more versions or backwards-incompatible changes
 * Doing versioning correctly will require more work and potentially require more storage
 * Schema is potentially less well-defined, maybe causing more client bugs
+* Possible to apply iteratively to existing RST without any custom code
 
 # User Stories
 
