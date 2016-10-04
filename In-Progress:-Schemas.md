@@ -20,11 +20,12 @@ Issue: https://github.com/eepMoody/open5e/issues/171
 * Would provide more robust structure allowing more in-depth functionality of end-uses.
 * Harder to design given the inherent unstructuredness of rules text
 
-##Microdata/HTML
+## Microdata/HTML
 * Would provide more detailed structure out of the box and cover most features we could put in the heavy version of JSON. 
 * Less familiar and trusted format for APIs. 
-* Requires less work to get off the ground. 
-* Versioning may need to be more often and could potentially get storage-heavy.
+* Requires less work to get off the ground.
+* Data is likely to change more often, requiring more versions or backwards-incompatible changes
+* Doing versioning correctly will require more work and potentially require more storage
 
 # User Stories
 
