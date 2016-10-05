@@ -5,6 +5,7 @@ level: integer # values 0 - 9, 0 signifies cantrip
 school: string # lowercase, enum with possible values "conjuration", "evocation", "necromancy" etc.
 ritual: boolean
 casting time: string # possibly string[] for different casting times?
+concentration: boolean
 duration: string # possibly string[] for different durations?
 range: string # possibly string[] for different ranges?
 components:
