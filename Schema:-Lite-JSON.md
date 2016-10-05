@@ -15,3 +15,9 @@ components:
 description: string[] # description split in paragraphs
 at higher levels: string[] | null # paragraphs or null, possibly use empty array instead of null
 ```
+
+Potentially interesting metadata:
+
+```
+damageTypes: string[] with possible values "fire", "cold", "bludgeoning", etc.
+damageValues: string[] in format "xdy damageType" or "x damageType"
