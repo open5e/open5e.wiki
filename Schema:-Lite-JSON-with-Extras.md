@@ -18,9 +18,10 @@ extras:
   damageTypes: string[] with possible values "fire", "psychic", "necrotic", etc.
   classes: string[] with possible values "druid", "wizard", "bard", etc.
   rolls: object[]
-    arrayItem
+    index
       text: string
       from: int
       to: int
+      field: string from properties in main section
   ...
 ```
