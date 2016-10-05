@@ -18,6 +18,7 @@ at higher levels: string[] | null # paragraphs or null, possibly use empty array
 
 Potentially interesting metadata:
 
-```
+```yaml
 damageTypes: string[] with possible values "fire", "cold", "bludgeoning", etc.
 damageValues: string[] in format "xdy damageType" or "x damageType"
+```
