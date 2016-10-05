@@ -16,7 +16,7 @@ Issue: https://github.com/eepMoody/open5e/issues/171
 * Current implementation uses Node, which adds to our toolset and might introduce fragility to the build.
 
 ### JSON Lite with Extras
-[Proposal](https://github.com/eepMoody/open5e/wiki/Schema:-Lite-JSON-with-Extras
+[Proposal](https://github.com/eepMoody/open5e/wiki/Schema:-Lite-JSON-with-Extras)
 * Include basic info in the base structure to reduce logic required for display
 * Extras object includes metadata about the item such as damage types, damage dice, classes with access, etc.
 ** A benefit of this is that none of this needs to be dealt with unless the API consumer wishes to do more complex work.
