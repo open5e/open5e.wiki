@@ -33,4 +33,5 @@ links:
       href: string #link url
       start: int #start position of link text
       end: int #end position of link text
+  ...
 ```
