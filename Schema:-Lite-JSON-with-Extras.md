@@ -15,13 +15,13 @@ components:
 description: string[] # description split in paragraphs
 at higher levels: string[] | null # paragraphs or null, possibly use empty array instead of
 extras:
-  damageTypes: string[] with possible values "fire", "psychic", "necrotic", etc.
-  classes: string[] with possible values "druid", "wizard", "bard", etc.
+  damageTypes: string[] | null #with possible values "fire", "psychic", "necrotic", etc.
+  classes: string[] | null #with possible values "druid", "wizard", "bard", etc.
   rolls: object[]
     index
-      text: string
-      from: int
-      to: int
-      field: string from properties in main section
+      text: string #the roll text
+      from: int #start position of string
+      to: int #end position of string
+      field: string #from properties in main section
   ...
 ```
