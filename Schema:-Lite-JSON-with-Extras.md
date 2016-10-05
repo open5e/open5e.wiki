@@ -1,3 +1,4 @@
+```YAML
 id: string # lower case hyphenated (aka kebab-case)
 name: string # human readable name
 level: integer # values 0 - 9, 0 signifies cantrip
@@ -22,3 +23,4 @@ extras:
       from: int
       to: int
   ...
+```
