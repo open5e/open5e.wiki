@@ -7,6 +7,7 @@ Open5e is intended to deliver 3 primary objectives:
 3. Useful tools for GMs and players built on those APIs.
 
 It is not intended to be:
+
 1. A dumping ground for unofficial content.
 2. Yet another wiki. Our content will be primarily the SRD and derivations thereof. We don't want to store user data.
 
