@@ -24,4 +24,4 @@ The main reason to hold back an idea is if it would break existing functionality
 
 ## If we can't change it, tap the brakes
 
-Or limit our ability to move flexibly in the future. Any idea that would tie us to a technology or methodology in an irreversible manner will be subject to lots of debate.
+The other reason to slow down if if an idea would limit our ability to remain flexible in the future. Any idea that would tie us to a technology or methodology in an irreversible manner will be subject to lots of debate.
