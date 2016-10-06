@@ -2,7 +2,7 @@
 
 Open5e is intended to deliver 3 primary objectives:
 
-1. An open-source and developer friendly SRD documentation without ads or other distractions.
+1. An open-source and developer-friendly SRD documentation without ads or other distractions.
 2. APIs that allow machine-parseable SRD text with helpful metadata to be retrieved by other projects.
 3. Useful tools for GMs and players built on those APIs.
 
