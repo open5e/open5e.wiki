@@ -20,7 +20,7 @@ The default response to a new idea idea should be *"yes, let's ship it"* unless 
 
 ## API versions are cheap, time is priceless
 
-The main reason to hold back an idea is if it would break existing functionality for consumers. Again, version numbers are cheap. If you have a way to make our API way more useful but it would break, make a new version number and 
+The main reason to hold back an idea is if it would break existing functionality for consumers. Again, version numbers are cheap. If you have a way to make our API way more useful but it would break, make a new version number and let's see it.
 
 ## If we can't change it, tap the brakes
 
