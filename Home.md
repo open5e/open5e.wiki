@@ -15,14 +15,14 @@ It is not intended to be:
 
 The intended philosophy of the site is to encourage experimentation and creativity. All ideas are welcome and should be encouraged. Please fork the project, contribute issues, make pull requests, etc. 
 
-## If we can change it, ship it
+## If it can be changed, try it
 
-The default response to a new idea idea should be *"yes, let's ship it"* unless there are specific reasons to do otherwise (see below). It is better to ship something useful today than something perfect six months from now.
+The default response to a new idea idea should be *"yes, let's do it"* unless there are specific reasons to do otherwise (see below). It is better to ship something useful today than something perfect six months from now.
 
-## API versions are cheap, time is priceless
+## Don't break consuming projects
 
-The main reason to hold back an idea is if it would break existing functionality for consumers. Again, version numbers are cheap. If you have a way to make our API way more useful but it would break, make a new version number and let's see it.
+The main reason to hold back an idea is if it would break existing functionality for consumers. That said, version numbers are cheap. If you have a way to make our API way more useful but it would break, make a new version number and let's see it.
 
-## If we can't change it, tap the brakes
+## Don't paint us into a corner (without a good reason)
 
-The other reason to slow down if if an idea would limit our ability to remain flexible in the future. Any idea that would tie us to a technology or methodology in an irreversible manner will be subject to lots of debate.
+The other reason to slow down if if an idea would limit our ability to remain flexible in the future. If there are two ideas with roughly equal merit, try the one that has the smaller commitment first. We can always try the irreversible one later. Any idea that would tie us to a technology or methodology in an irreversible manner will be subject to _lots_ of debate.
